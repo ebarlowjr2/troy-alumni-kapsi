@@ -1,31 +1,33 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Events: one Markdown file per event in src/content/events/.
+// Field names here must stay in sync with the admin editor config in src/pages/admin/index.astro.
+
+// Events: one Markdown file per event in src/content/events/. All are shown on /events.
 const events = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
   schema: z.object({
     title: z.string(),
-    year: z.number(),
-    order: z.number().default(0),     // position on the Events page (lower = higher up); newest first
-    date: z.string().optional(),        // e.g. "January 31, 2026"
-    time: z.string().optional(),        // e.g. "9am-12pm"
-    location: z.string().optional(),
+    year: z.coerce.number(),
+    order: z.coerce.number().default(0),   // position on the Events page (lower = higher up)
     upcoming: z.boolean().default(false),
-    cover: z.string().optional(),       // path under /public, e.g. /images/events/x/cover.jpg
-    gallery: z.string().optional(),     // folder name under public/images/events/
-    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    date: z.string().optional().nullable(),       // e.g. "January 31, 2026"
+    time: z.string().optional().nullable(),       // e.g. "9am-12pm"
+    location: z.string().optional().nullable(),
+    cover: z.string().optional().nullable(),      // flyer image, e.g. /images/events/x/cover.jpg
+    photos: z.array(z.string()).default([]),      // gallery images, in display order
+    links: z.array(z.object({ label: z.string(), url: z.string() })).nullable().default([]).transform((v) => v ?? []),
   }),
 });
 
-// Simple text pages (history, programs) in src/content/pages/.
+// Text pages (history, programs) in src/content/pages/.
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
-    subtitle: z.string().optional(),
-    gallery: z.string().optional(),     // folder under public/images/
-    timeline: z.array(z.object({ year: z.string(), text: z.string() })).default([]),
+    subtitle: z.string().optional().nullable(),
+    photos: z.array(z.string()).default([]),
+    timeline: z.array(z.object({ year: z.coerce.string(), text: z.string() })).default([]),
   }),
 });
 

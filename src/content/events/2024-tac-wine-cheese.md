@@ -2,5 +2,55 @@
 order: 50
 title: "2024 TAC Wine & Cheese"
 year: 2024
-gallery: 2024-tac-wine-cheese
+photos:
+  - /images/events/2024-tac-wine-cheese/001.jpg
+  - /images/events/2024-tac-wine-cheese/002.jpg
+  - /images/events/2024-tac-wine-cheese/004.jpg
+  - /images/events/2024-tac-wine-cheese/005.jpg
+  - /images/events/2024-tac-wine-cheese/006.jpg
+  - /images/events/2024-tac-wine-cheese/007.jpg
+  - /images/events/2024-tac-wine-cheese/008.jpg
+  - /images/events/2024-tac-wine-cheese/009.jpg
+  - /images/events/2024-tac-wine-cheese/010.jpg
+  - /images/events/2024-tac-wine-cheese/011.jpg
+  - /images/events/2024-tac-wine-cheese/012.jpg
+  - /images/events/2024-tac-wine-cheese/013.jpg
+  - /images/events/2024-tac-wine-cheese/014.jpg
+  - /images/events/2024-tac-wine-cheese/015.jpg
+  - /images/events/2024-tac-wine-cheese/016.jpg
+  - /images/events/2024-tac-wine-cheese/017.jpg
+  - /images/events/2024-tac-wine-cheese/018.jpg
+  - /images/events/2024-tac-wine-cheese/019.jpg
+  - /images/events/2024-tac-wine-cheese/020.jpg
+  - /images/events/2024-tac-wine-cheese/021.jpg
+  - /images/events/2024-tac-wine-cheese/022.jpg
+  - /images/events/2024-tac-wine-cheese/023.jpg
+  - /images/events/2024-tac-wine-cheese/024.jpg
+  - /images/events/2024-tac-wine-cheese/025.jpg
+  - /images/events/2024-tac-wine-cheese/026.jpg
+  - /images/events/2024-tac-wine-cheese/027.jpg
+  - /images/events/2024-tac-wine-cheese/028.jpg
+  - /images/events/2024-tac-wine-cheese/029.jpg
+  - /images/events/2024-tac-wine-cheese/030.jpg
+  - /images/events/2024-tac-wine-cheese/031.jpg
+  - /images/events/2024-tac-wine-cheese/032.jpg
+  - /images/events/2024-tac-wine-cheese/033.jpg
+  - /images/events/2024-tac-wine-cheese/034.jpg
+  - /images/events/2024-tac-wine-cheese/035.jpg
+  - /images/events/2024-tac-wine-cheese/036.jpg
+  - /images/events/2024-tac-wine-cheese/037.jpg
+  - /images/events/2024-tac-wine-cheese/038.jpg
+  - /images/events/2024-tac-wine-cheese/039.jpg
+  - /images/events/2024-tac-wine-cheese/040.jpg
+  - /images/events/2024-tac-wine-cheese/041.jpg
+  - /images/events/2024-tac-wine-cheese/042.jpg
+  - /images/events/2024-tac-wine-cheese/043.jpg
+  - /images/events/2024-tac-wine-cheese/044.jpg
+  - /images/events/2024-tac-wine-cheese/045.jpg
+  - /images/events/2024-tac-wine-cheese/046.jpg
+  - /images/events/2024-tac-wine-cheese/047.jpg
+  - /images/events/2024-tac-wine-cheese/048.jpg
+  - /images/events/2024-tac-wine-cheese/049.jpg
+  - /images/events/2024-tac-wine-cheese/050.jpg
+  - /images/events/2024-tac-wine-cheese/052.jpg
 ---

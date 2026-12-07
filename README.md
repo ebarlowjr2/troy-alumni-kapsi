@@ -4,7 +4,8 @@ Website of the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc. and the T
 
 Migrated from WordPress to a static [Astro](https://astro.build) site hosted on Vercel. No WordPress, no plugins, no admin login to attack.
 
-- **Editing content:** see [AGENTS.md](AGENTS.md).
+- **Editing content:** chapter editors use the admin editor at `/admin`. Agents and developers: see [AGENTS.md](AGENTS.md).
+- **Handing the site over / setting up the editor:** see [docs/HANDOFF.md](docs/HANDOFF.md).
 - **Local dev:** `npm install && npm run dev`
 - **Deploy:** push to `main`; Vercel builds and publishes automatically.
 

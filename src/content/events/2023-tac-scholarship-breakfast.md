@@ -2,5 +2,58 @@
 order: 100
 title: "2023 TAC SCHOLARSHIP BREAKFAST"
 year: 2023
-gallery: 2023-tac-scholarship-breakfast
+photos:
+  - /images/events/2023-tac-scholarship-breakfast/001.jpg
+  - /images/events/2023-tac-scholarship-breakfast/002.jpg
+  - /images/events/2023-tac-scholarship-breakfast/003.jpg
+  - /images/events/2023-tac-scholarship-breakfast/004.jpg
+  - /images/events/2023-tac-scholarship-breakfast/005.jpg
+  - /images/events/2023-tac-scholarship-breakfast/006.jpg
+  - /images/events/2023-tac-scholarship-breakfast/007.jpg
+  - /images/events/2023-tac-scholarship-breakfast/008.jpg
+  - /images/events/2023-tac-scholarship-breakfast/009.jpg
+  - /images/events/2023-tac-scholarship-breakfast/010.jpg
+  - /images/events/2023-tac-scholarship-breakfast/011.jpg
+  - /images/events/2023-tac-scholarship-breakfast/012.jpg
+  - /images/events/2023-tac-scholarship-breakfast/013.jpg
+  - /images/events/2023-tac-scholarship-breakfast/014.jpg
+  - /images/events/2023-tac-scholarship-breakfast/015.jpg
+  - /images/events/2023-tac-scholarship-breakfast/016.jpg
+  - /images/events/2023-tac-scholarship-breakfast/017.jpg
+  - /images/events/2023-tac-scholarship-breakfast/018.jpg
+  - /images/events/2023-tac-scholarship-breakfast/019.jpg
+  - /images/events/2023-tac-scholarship-breakfast/020.jpg
+  - /images/events/2023-tac-scholarship-breakfast/021.jpg
+  - /images/events/2023-tac-scholarship-breakfast/022.jpg
+  - /images/events/2023-tac-scholarship-breakfast/023.jpg
+  - /images/events/2023-tac-scholarship-breakfast/024.jpg
+  - /images/events/2023-tac-scholarship-breakfast/025.jpg
+  - /images/events/2023-tac-scholarship-breakfast/026.jpg
+  - /images/events/2023-tac-scholarship-breakfast/027.jpg
+  - /images/events/2023-tac-scholarship-breakfast/028.jpg
+  - /images/events/2023-tac-scholarship-breakfast/029.jpg
+  - /images/events/2023-tac-scholarship-breakfast/030.jpg
+  - /images/events/2023-tac-scholarship-breakfast/031.jpg
+  - /images/events/2023-tac-scholarship-breakfast/032.jpg
+  - /images/events/2023-tac-scholarship-breakfast/033.jpg
+  - /images/events/2023-tac-scholarship-breakfast/034.jpg
+  - /images/events/2023-tac-scholarship-breakfast/035.jpg
+  - /images/events/2023-tac-scholarship-breakfast/036.jpg
+  - /images/events/2023-tac-scholarship-breakfast/037.jpg
+  - /images/events/2023-tac-scholarship-breakfast/038.jpg
+  - /images/events/2023-tac-scholarship-breakfast/039.jpg
+  - /images/events/2023-tac-scholarship-breakfast/040.jpg
+  - /images/events/2023-tac-scholarship-breakfast/041.jpg
+  - /images/events/2023-tac-scholarship-breakfast/042.jpg
+  - /images/events/2023-tac-scholarship-breakfast/043.jpg
+  - /images/events/2023-tac-scholarship-breakfast/044.jpg
+  - /images/events/2023-tac-scholarship-breakfast/045.jpg
+  - /images/events/2023-tac-scholarship-breakfast/046.jpg
+  - /images/events/2023-tac-scholarship-breakfast/047.jpg
+  - /images/events/2023-tac-scholarship-breakfast/048.jpg
+  - /images/events/2023-tac-scholarship-breakfast/049.jpg
+  - /images/events/2023-tac-scholarship-breakfast/050.jpg
+  - /images/events/2023-tac-scholarship-breakfast/051.jpg
+  - /images/events/2023-tac-scholarship-breakfast/052.jpg
+  - /images/events/2023-tac-scholarship-breakfast/053.jpg
 ---

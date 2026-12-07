@@ -1,7 +1,11 @@
 # Troy Alumni Chapter website: guide for editors and AI agents
 
 Static site built with [Astro](https://astro.build), hosted on Vercel, deployed automatically on every push to `main`.
-There is no database, admin panel or login: **all content lives in this repo as Markdown, JSON and image files.**
+There is no database: **all content lives in this repo as Markdown, JSON and image files.**
+
+Non-technical editors use the **admin editor at `/admin`** (Sveltia CMS, a Decap-compatible Git-based editor).
+They sign in with GitHub; every save is a commit to `main`, and Vercel redeploys in about a minute.
+Agents and developers can edit the same files directly. Setup and transfer steps: `docs/HANDOFF.md`.
 
 ## Where to change things
 
@@ -13,11 +17,13 @@ There is no database, admin panel or login: **all content lives in this repo as 
 | TAKO mission, address, officers, board | `src/data/tako.json` |
 | History page text and 2011-2014 timeline | `src/content/pages/history.md` |
 | Programs page text | `src/content/pages/programs.md` |
-| Events (upcoming and past) | `src/content/events/*.md` (one file per event) |
+| Events (upcoming and past) and their photo galleries | `src/content/events/*.md` (one file per event) |
 | Photos | `public/images/...` |
 | PDFs and downloads | `public/files/...` |
 | Home page layout | `src/pages/index.astro` |
 | Contact form | `src/pages/contact.astro` (sends to the chapter email through formsubmit.co) |
+| Admin editor forms | `src/pages/admin/index.astro` (CMS config) |
+| Admin GitHub sign-in | `src/pages/api/auth.ts`, `src/pages/api/callback.ts` |
 | Colors and styles | `src/styles/global.css` |
 
 ## Common tasks
@@ -26,15 +32,17 @@ There is no database, admin panel or login: **all content lives in this repo as 
 
 ```md
 ---
-order: 5
 title: 2027 TAC Scholarship Breakfast
 year: 2027
+order: 5
+upcoming: true
 date: January 30, 2027
 time: 9am-12pm
 location: Colley Senior Center, Troy, AL
-upcoming: true
-cover: /images/events/2027-tac-scholarship-breakfast/cover.jpg
-gallery: 2027-tac-scholarship-breakfast
+cover: /images/events/2027-breakfast-flyer.webp
+photos:
+  - /images/events/2027-breakfast-1.webp
+  - /images/events/2027-breakfast-2.webp
 links:
   - label: Scholarship Application
     url: https://...
@@ -44,20 +52,29 @@ Description of the event in plain Markdown.
 ```
 
 `order` sets the position on the Events page (lower numbers show higher up; existing events use 10, 20, 30...).
-After the event, set `upcoming: false` (or remove the line) and drop photos into
-`public/images/events/<gallery>/`. Every image in that folder appears in the gallery, sorted by filename.
-Files named `cover.*` are used as the flyer for upcoming events and are not repeated in the gallery.
+`photos` is the gallery, shown in list order. Put image files under `public/images/events/` and list them here;
+photos not listed are not shown. `cover` is the flyer shown for upcoming events.
+After the event, set `upcoming: false` and add the photos.
 
 **Turn off the scholarship pop-up**: set `popup.enabled` to `false` in `src/data/site.json`.
 
 **Change an officer**: edit the `name`, `role` and `photo` in `src/data/leadership.json`.
 Put the photo at `public/images/people/<first-last>.jpg`. If the photo file is missing, initials are shown.
 
+**Programs gallery**: the `photos` list in `src/content/pages/programs.md`.
+
 **Add a page**: add `src/pages/<name>.astro` (copy `contact.astro` as a template) and add it to `nav` in `src/data/site.json`.
 
 ## Design
 
 The design deliberately matches the original WordPress site (the audience includes older members): same menu, same page banners, same section order, large text. Keep changes consistent with it.
+
+## Keeping the admin editor in sync
+
+The editor forms in `src/pages/admin/index.astro` must match the content files. If you add, rename or remove a
+field in `src/content.config.ts` or a `src/data/*.json` file, update the matching field in the editor config too;
+otherwise the editor drops unknown fields when it saves. Don't hardcode a GitHub account or repo: the editor
+reads it from Vercel's `VERCEL_GIT_REPO_OWNER`/`VERCEL_GIT_REPO_SLUG` (or `CMS_GITHUB_REPO`).
 
 ## Rules
 

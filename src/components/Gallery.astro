@@ -1,7 +1,7 @@
 ---
-import { galleryImages } from '../lib';
-const { folder, alt = 'Photo' } = Astro.props;
-const imgs = galleryImages(folder);
+import { existingPhotos } from '../lib';
+const { photos = [], alt = 'Photo' } = Astro.props as { photos?: string[]; alt?: string };
+const imgs = existingPhotos(photos);
 ---
 {imgs.length > 0 && (
   <div class="gallery" data-gallery>

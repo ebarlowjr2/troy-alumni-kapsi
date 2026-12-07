@@ -33,7 +33,7 @@ const rendered = await Promise.all(upcoming.map(async (e) => ({ e, Content: (awa
       {past.map((e) => (
         <div class="event-block" id={e.id}>
           <h2>{e.data.title}</h2>
-          <Gallery folder={e.data.gallery ? `events/${e.data.gallery}` : undefined} alt={e.data.title} />
+          <Gallery photos={e.data.photos} alt={e.data.title} />
         </div>
       ))}
     </div>

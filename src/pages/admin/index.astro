@@ -1,0 +1,215 @@
+---
+// Admin editor (Sveltia CMS, Decap-compatible). Editors sign in with GitHub; every save is a commit
+// to this repo, and Vercel redeploys the site about a minute later. Setup: docs/HANDOFF.md.
+//
+// The repository is detected at build time from Vercel's system variables, so the editor keeps working
+// after the repo is transferred. CMS_GITHUB_REPO ("owner/name") overrides it.
+// Field names must match src/content.config.ts and the JSON files in src/data/.
+
+const repo =
+  process.env.CMS_GITHUB_REPO ||
+  (process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
+    ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}`
+    : '');
+const branch = process.env.CMS_GITHUB_BRANCH || 'main';
+
+const str = (name: string, label: string, extra: object = {}) => ({ name, label, widget: 'string', ...extra });
+const text = (name: string, label: string, extra: object = {}) => ({ name, label, widget: 'text', ...extra });
+const opt = { required: false };
+const linkList = (name: string, label: string, hint?: string) => ({
+  name, label, widget: 'list', hint, summary: '{{fields.label}}',
+  fields: [str('label', 'Text shown'), str('url', 'Web address (URL)')],
+});
+const people = (name: string, label: string) => ({
+  name, label, widget: 'list', summary: '{{fields.name}}: {{fields.role}}', label_singular: 'person',
+  fields: [
+    str('name', 'Name'),
+    str('role', 'Title / role'),
+    { name: 'photo', label: 'Photo', widget: 'image', required: false, media_folder: '/public/images/people', public_folder: '/images/people' },
+  ],
+});
+
+const config = {
+  load_config_file: false,
+  backend: {
+    name: 'github',
+    repo,
+    branch,
+    base_url: '', // filled in below with the current site address
+    auth_endpoint: 'api/auth',
+    commit_messages: {
+      create: 'Add {{collection}} "{{slug}}" (via admin editor)',
+      update: 'Update {{collection}} "{{slug}}" (via admin editor)',
+      delete: 'Delete {{collection}} "{{slug}}" (via admin editor)',
+      uploadMedia: 'Upload "{{path}}" (via admin editor)',
+      deleteMedia: 'Delete "{{path}}" (via admin editor)',
+    },
+  },
+  site_url: '/',
+  display_url: '/',
+  logo_url: '/images/site/logo.png',
+  media_folder: 'public/images',
+  public_folder: '/images',
+  media_libraries: {
+    all: {
+      slugify_filename: true,
+      // Photos are resized to at most 1600px and converted to WebP on upload, so phone photos stay small.
+      transformations: { raster_image: { format: 'webp', quality: 82, width: 1600, height: 1600 } },
+    },
+  },
+  collections: [
+    {
+      name: 'events',
+      label: 'Events & Photo Galleries',
+      label_singular: 'Event',
+      description: 'Every event appears on the Events page. Mark one "Upcoming" to show it at the top with its flyer.',
+      folder: 'src/content/events',
+      extension: 'md',
+      format: 'frontmatter',
+      create: true,
+      slug: '{{year}}-{{slug}}',
+      identifier_field: 'title',
+      summary: '{{title}}{{upcoming | ternary(" (UPCOMING)", "")}}',
+      sortable_fields: { fields: ['order', 'title', 'year'], default: { field: 'order', direction: 'ascending' } },
+      media_folder: '/public/images/events',
+      public_folder: '/images/events',
+      fields: [
+        str('title', 'Event name'),
+        { name: 'year', label: 'Year', widget: 'number', value_type: 'int', default: new Date().getFullYear() },
+        { name: 'order', label: 'Position on Events page', widget: 'number', value_type: 'int', default: 5,
+          hint: 'Lower numbers show higher on the page. Existing events use 10, 20, 30… Use 5 to put a new event at the top.' },
+        { name: 'upcoming', label: 'Upcoming event? (shows at the top with the flyer)', widget: 'boolean', default: false },
+        str('date', 'Date (e.g. January 31, 2026)', opt),
+        str('time', 'Time (e.g. 9am-12pm)', opt),
+        str('location', 'Location', opt),
+        { name: 'cover', label: 'Flyer (for upcoming events)', widget: 'image', required: false },
+        { name: 'photos', label: 'Photo gallery', widget: 'image', multiple: true, required: false,
+          hint: 'You can select many photos at once. Drag to change the order.' },
+        { ...linkList('links', 'Buttons / links (for upcoming events)', 'For example the scholarship application.'), required: false },
+        { name: 'body', label: 'Description', widget: 'markdown', required: false },
+      ],
+    },
+    {
+      name: 'pages',
+      label: 'Pages',
+      files: [
+        {
+          name: 'history', label: 'History page', file: 'src/content/pages/history.md',
+          fields: [
+            str('title', 'Banner title'),
+            str('subtitle', 'Heading', opt),
+            { name: 'body', label: 'History text', widget: 'markdown' },
+            { name: 'timeline', label: 'Timeline (bottom of page)', widget: 'list', summary: '{{fields.year}}',
+              fields: [str('year', 'Year'), text('text', 'Text')] },
+          ],
+        },
+        {
+          name: 'programs', label: 'Programs page', file: 'src/content/pages/programs.md',
+          media_folder: '/public/images/programs', public_folder: '/images/programs',
+          fields: [
+            str('title', 'Banner title'),
+            str('subtitle', 'Heading', opt),
+            { name: 'body', label: 'Text', widget: 'markdown' },
+            { name: 'photos', label: 'Photo gallery', widget: 'image', multiple: true, required: false },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'people',
+      label: 'Officers & Board',
+      files: [
+        {
+          name: 'leadership', label: 'Chapter Leadership', file: 'src/data/leadership.json',
+          fields: [text('intro', 'Intro text'), people('officers', 'Officers'), people('board', 'Board members')],
+        },
+        {
+          name: 'tako', label: 'TAKO Foundation', file: 'src/data/tako.json',
+          fields: [
+            str('name', 'Foundation name'),
+            text('mission', 'Mission'),
+            str('mailingAddress', 'Mailing address'),
+            str('email', 'Email'),
+            people('officers', 'Officers'),
+            people('board', 'Board members'),
+          ],
+        },
+      ],
+    },
+    {
+      name: 'settings',
+      label: 'Home Page & Site Settings',
+      files: [
+        {
+          name: 'home', label: 'Home page', file: 'src/data/home.json',
+          media_folder: '/public/images/site', public_folder: '/images/site',
+          fields: [
+            { name: 'slides', label: 'Slideshow at the top', widget: 'list', summary: '{{fields.text}}',
+              fields: [text('text', 'Words on the slide'), { name: 'image', label: 'Background photo', widget: 'image' }] },
+            str('aboutHeading', 'Heading under the slideshow'),
+            text('aboutText', 'Text under the heading'),
+            { name: 'tiles', label: 'Photo buttons (History, Leadership…)', widget: 'list', summary: '{{fields.label}}',
+              fields: [
+                str('label', 'Button text'),
+                str('url', 'Goes to page (e.g. /events)'),
+                { name: 'image', label: 'Photo', widget: 'image' },
+                { name: 'contain', label: 'Show whole photo (for flyers)', widget: 'boolean', default: false, required: false },
+              ] },
+            str('purposeHeading', '"Our Purpose" heading'),
+            text('purposeText', '"Our Purpose" text'),
+          ],
+        },
+        {
+          name: 'site', label: 'Site settings, links & pop-up', file: 'src/data/site.json',
+          media_folder: '/public/images/site', public_folder: '/images/site',
+          fields: [
+            str('name', 'Full name'),
+            str('shortName', 'Short name'),
+            text('description', 'Description (for Google)'),
+            str('email', 'Chapter email (contact form messages go here)'),
+            str('donateUrl', 'Donate button link (PayPal)'),
+            str('scholarshipUrl', 'Scholarship application link'),
+            { name: 'popup', label: 'Scholarship pop-up on the home page', widget: 'object', fields: [
+              { name: 'enabled', label: 'Show the pop-up', widget: 'boolean', default: true },
+              str('title', 'Pop-up text'),
+              str('button', 'Button text'),
+              { name: 'image', label: 'Pop-up picture', widget: 'image' },
+            ] },
+            { name: 'nav', label: 'Main menu', widget: 'list', summary: '{{fields.label}}',
+              fields: [str('label', 'Text shown'), str('url', 'Page (e.g. /history)')] },
+            linkList('quicklinks', 'Quicklinks menu'),
+            { name: 'social', label: 'Footer social icons', widget: 'list', summary: '{{fields.label}}',
+              fields: [str('label', 'Name'), str('url', 'Web address'), str('icon', 'Icon letter (e.g. f)')] },
+            linkList('socialContact', 'Social links on the Contact page'),
+            str('footerCredit', 'Footer credit'),
+          ],
+        },
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Website Editor | Troy Alumni Chapter</title>
+    <link rel="icon" href="/images/site/favicon.png" />
+  </head>
+  <body>
+    {!repo && (
+      <p style="font:18px sans-serif;padding:2rem">The editor isn't connected to a GitHub repository yet. Set CMS_GITHUB_REPO (see docs/HANDOFF.md).</p>
+    )}
+    <script is:inline define:vars={{ config }}>
+      config.backend.base_url = window.location.origin;
+      window.CMS_MANUAL_INIT = true;
+      window.__cmsConfig = config;
+    </script>
+    <script is:inline src="https://unpkg.com/@sveltia/cms@5.6.6/dist/sveltia-cms.js"></script>
+    <script is:inline>
+      CMS.init({ config: window.__cmsConfig });
+    </script>
+  </body>
+</html>

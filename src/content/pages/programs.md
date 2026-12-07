@@ -1,7 +1,24 @@
 ---
 title: Programs
 subtitle: Guide Right
-gallery: programs/guide-right
+photos:
+  - /images/programs/guide-right/001.jpg
+  - /images/programs/guide-right/002.jpg
+  - /images/programs/guide-right/003.jpg
+  - /images/programs/guide-right/004.jpg
+  - /images/programs/guide-right/005.jpg
+  - /images/programs/guide-right/006.jpg
+  - /images/programs/guide-right/007.jpg
+  - /images/programs/guide-right/008.jpg
+  - /images/programs/guide-right/009.jpg
+  - /images/programs/guide-right/010.jpg
+  - /images/programs/guide-right/011.jpg
+  - /images/programs/guide-right/012.jpg
+  - /images/programs/guide-right/013.jpg
+  - /images/programs/guide-right/014.jpg
+  - /images/programs/guide-right/015.jpg
+  - /images/programs/guide-right/016.jpg
+  - /images/programs/guide-right/017.jpg
 ---
 
 Guide Right is a program for the educational and occupational guidance of youth, primarily inspirational and informational in character. Its reach extends to high schools and colleges alike. In the latter, giving due attention to the needs of undergraduate Brothers.
