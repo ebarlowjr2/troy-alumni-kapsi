@@ -2272,14 +2272,6 @@
   "dest": "public/images/site/crest.jpg"
  },
  {
-  "src": "https://troyalumnikapsi.com/wp-content/uploads/2025/11/2026-Scholarship-Breakfast-Cover-copy-scaled.jpg",
-  "dest": "public/images/events/2026-scholarship-breakfast/cover.jpg"
- },
- {
-  "src": "https://troyalumnikapsi.com/wp-content/uploads/2025/12/2026ScholarshipApplication.pdf",
-  "dest": "public/files/2026-scholarship-application.pdf"
- },
- {
   "src": "https://troyalumnikapsi.com/wp-content/uploads/2025/09/Kappa-Informational.pdf",
   "dest": "public/files/kappa-informational.pdf"
  },
