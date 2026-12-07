@@ -45,8 +45,6 @@ const config = {
       deleteMedia: 'Delete "{{path}}" (via admin editor)',
     },
   },
-  site_url: '/',
-  display_url: '/',
   logo_url: '/images/site/logo.png',
   media_folder: 'public/images',
   public_folder: '/images',
@@ -204,6 +202,8 @@ const config = {
     )}
     <script is:inline define:vars={{ config }}>
       config.backend.base_url = window.location.origin;
+      config.site_url = window.location.origin;
+      config.display_url = window.location.origin;
       window.CMS_MANUAL_INIT = true;
       window.__cmsConfig = config;
     </script>
