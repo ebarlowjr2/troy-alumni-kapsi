@@ -1,4 +1,5 @@
 ---
+order: 10
 title: "2025 TAC Chapter Retreat"
 year: 2025
 gallery: 2025-tac-chapter-retreat

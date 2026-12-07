@@ -4,11 +4,12 @@ interface Person { name: string; role: string; photo?: string }
 const { people } = Astro.props as { people: Person[] };
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).filter((c) => /[A-Z]/.test(c)).slice(0, 2).join('');
 ---
-<div class="grid">
+<div class="people">
   {people.map((p) => (
-    <div class="card person">
-      {publicExists(p.photo) ? <img src={p.photo} alt={p.name} loading="lazy" /> : <div class="ph">{initials(p.name)}</div>}
-      <div class="body"><h3>{p.name}</h3><div class="role">{p.role}</div></div>
+    <div class="person">
+      {publicExists(p.photo) ? <img src={p.photo} alt={p.name} loading="lazy" /> : <div class="ph" aria-hidden="true">{initials(p.name)}</div>}
+      <h3>{p.name}</h3>
+      <div class="role">{p.role}</div>
     </div>
   ))}
 </div>

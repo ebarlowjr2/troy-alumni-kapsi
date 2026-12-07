@@ -1,10 +1,14 @@
 ---
 import { galleryImages } from '../lib';
-const { folder, alt = 'Event photo' } = Astro.props;
+const { folder, alt = 'Photo' } = Astro.props;
 const imgs = galleryImages(folder);
 ---
 {imgs.length > 0 && (
-  <div class="gallery">
-    {imgs.map((src, i) => <a href={src} target="_blank"><img src={src} alt={`${alt} ${i + 1}`} loading="lazy" /></a>)}
+  <div class="gallery" data-gallery>
+    {imgs.map((src, i) => (
+      <button type="button" data-src={src} aria-label={`Open ${alt} photo ${i + 1} of ${imgs.length}`}>
+        <img src={src} alt={`${alt} ${i + 1}`} loading="lazy" />
+      </button>
+    ))}
   </div>
 )}

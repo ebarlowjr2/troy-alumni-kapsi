@@ -1,0 +1,33 @@
+---
+// Click any gallery photo to view it large. Arrow keys / buttons to move, Esc or X to close.
+---
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img alt="" />
+  <button class="close" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous photo">‹</button>
+  <button class="next" aria-label="Next photo">›</button>
+  <div class="count"></div>
+</div>
+<script>
+  const lb = document.querySelector('.lightbox') as HTMLElement;
+  const img = lb.querySelector('img')!;
+  const count = lb.querySelector('.count')!;
+  let list: string[] = [], i = 0;
+  const show = () => { img.src = list[i]; count.textContent = `${i + 1} of ${list.length}`; };
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const srcs = [...g.querySelectorAll<HTMLElement>('[data-src]')].map((b) => b.dataset.src!);
+    g.querySelectorAll<HTMLElement>('[data-src]').forEach((b, idx) => b.addEventListener('click', () => {
+      list = srcs; i = idx; show(); lb.classList.add('open'); (lb.querySelector('.close') as HTMLElement).focus();
+    }));
+  });
+  const close = () => lb.classList.remove('open');
+  const step = (d: number) => { i = (i + d + list.length) % list.length; show(); };
+  lb.querySelector('.close')!.addEventListener('click', close);
+  lb.querySelector('.prev')!.addEventListener('click', () => step(-1));
+  lb.querySelector('.next')!.addEventListener('click', () => step(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);
+  });
+</script>

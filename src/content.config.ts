@@ -7,6 +7,7 @@ const events = defineCollection({
   schema: z.object({
     title: z.string(),
     year: z.number(),
+    order: z.number().default(0),     // position on the Events page (lower = higher up); newest first
     date: z.string().optional(),        // e.g. "January 31, 2026"
     time: z.string().optional(),        // e.g. "9am-12pm"
     location: z.string().optional(),
@@ -24,6 +25,7 @@ const pages = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     gallery: z.string().optional(),     // folder under public/images/
+    timeline: z.array(z.object({ year: z.string(), text: z.string() })).default([]),
   }),
 });
 

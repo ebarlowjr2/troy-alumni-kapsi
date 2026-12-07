@@ -1,13 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Banner from '../components/Banner.astro';
 import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { getEntry, render } from 'astro:content';
 const page = (await getEntry('pages', 'programs'))!;
 const { Content } = await render(page);
 ---
-<Base title={page.data.title}>
-  <PageHead title={page.data.title} subtitle={page.data.subtitle} />
-  <section><div class="wrap prose"><Content /></div></section>
-  <section style="padding-top:0"><div class="wrap"><Gallery folder={page.data.gallery} alt="Guide Right photo" /></div></section>
+<Base title="Programs">
+  <Banner title={page.data.title} />
+  <section class="grey">
+    <div class="wrap">
+      <h2 class="rule-heading plain">{page.data.subtitle}</h2>
+      <Content />
+    </div>
+  </section>
+  <section>
+    <div class="wrap"><Gallery folder={page.data.gallery} alt="Guide Right" /></div>
+  </section>
+  <Lightbox />
 </Base>

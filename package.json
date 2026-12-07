@@ -10,7 +10,8 @@
     "import-media": "node scripts/import-media.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "@astrojs/sitemap": "^3.7.7"
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/open-sans": "^5.3.1",
+    "astro": "^7.4.14"
   }
 }

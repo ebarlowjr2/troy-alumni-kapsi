@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getCollection, render } from 'astro:content';
+import { publicExists } from '../lib';
+
+const all = (await getCollection('events')).sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year);
+const upcoming = all.filter((e) => e.data.upcoming);
+const past = all.filter((e) => !e.data.upcoming);
+const rendered = await Promise.all(upcoming.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+<Base title="Events">
+  <Banner title="Events" />
+
+  {rendered.map(({ e, Content }) => (
+    <div class="upcoming">
+      <div class="poster" style={publicExists(e.data.cover) ? `background-image:url(${e.data.cover})` : ''} role="img" aria-label={`${e.data.title} flyer`}></div>
+      <div class="info">
+        <p class="kicker">Upcoming Event</p>
+        <h2>{e.data.title}</h2>
+        <div class="when">DATE: {[e.data.date, e.data.time].filter(Boolean).join(' ')}</div>
+        {e.data.location && <div class="when">LOCATION: {e.data.location}</div>}
+        <Content />
+        {e.data.links.map((l) => <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label}</a>)}
+      </div>
+    </div>
+  ))}
+
+  <section>
+    <div class="wrap">
+      {past.map((e) => (
+        <div class="event-block" id={e.id}>
+          <h2>{e.data.title}</h2>
+          <Gallery folder={e.data.gallery ? `events/${e.data.gallery}` : undefined} alt={e.data.title} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <Lightbox />
+</Base>

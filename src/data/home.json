@@ -1,0 +1,17 @@
+{
+  "slides": [
+    { "text": "To encourage honorable achievement in every field of human endeavor", "image": "/images/site/slide-1.jpg" },
+    { "text": "To unite college men of culture, patriotism, and honor in a bond of fraternity", "image": "/images/site/slide-2.jpg" },
+    { "text": "To promote the spiritual, social, intellectual, and moral welfare of members", "image": "/images/site/founders.jpg" }
+  ],
+  "aboutHeading": "Kappa Alpha Psi Fraternity, Inc.",
+  "aboutText": "“The fundamental purpose of Kappa Alpha Psi Fraternity, Inc. is achievement in every field of human endeavor. This fraternity strives to unite college men of culture, patriotism, and honor in a bond of fraternity; to encourage honorable achievement in every field of human endeavor; to promote the spiritual, social, intellectual, and moral welfare of its members; to assist the aims of colleges and universities; and to inspire service in the public interest. Membership is open to all who are interested.”",
+  "tiles": [
+    { "label": "History", "url": "/history", "image": "/images/site/tile-history.jpg" },
+    { "label": "Leadership", "url": "/leadership", "image": "/images/site/tile-leadership.jpg" },
+    { "label": "Programs", "url": "/programs", "image": "/images/site/tile-programs.png" },
+    { "label": "Events", "url": "/events", "image": "/images/events/2026-scholarship-breakfast/cover.jpg", "contain": true }
+  ],
+  "purposeHeading": "Our Purpose",
+  "purposeText": "To unite college men of culture, patriotism and honor in a bond of fraternity. To encourage honorable achievement in every field of human endeavor. To promote the spiritual, social, intellectual, and moral welfare of members."
+}

@@ -1,70 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
+import home from '../data/home.json';
 import site from '../data/site.json';
-import { getCollection } from 'astro:content';
-import { publicExists } from '../lib';
-
-const upcoming = (await getCollection('events')).filter((e) => e.data.upcoming);
-const heroBg = publicExists('/images/site/home-1.jpg') ? 'url(/images/site/home-1.jpg)' : 'none';
 ---
 <Base>
-  <div class="hero" style={`--hero:${heroBg}`}>
-    <div class="wrap">
-      <h1>Troy Alumni Chapter</h1>
-      <p>Kappa Alpha Psi Fraternity, Inc. Serving Troy and Pike County, Alabama since 2013.</p>
-      <a class="btn" style="background:#fff;color:var(--crimson)" href="/history">More About Us</a>
+  <div class="slider" aria-roledescription="carousel" aria-label="Our purpose">
+    {home.slides.map((s, i) => (
+      <div class:list={['slide', { active: i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
+        <div class="bg" style={`background-image:url(${s.image})`}></div>
+        <h2>{s.text}</h2>
+      </div>
+    ))}
+    <div class="dots">
+      {home.slides.map((_, i) => <button class:list={{ active: i === 0 }} aria-label={`Show slide ${i + 1}`}></button>)}
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <div class="pillars">
-        <div>To encourage honorable achievement in every field of human endeavor</div>
-        <div>To unite college men of culture, patriotism, and honor in a bond of fraternity</div>
-        <div>To promote the spiritual, social, intellectual, and moral welfare of members</div>
+      <h2 class="rule-heading">{home.aboutHeading}</h2>
+      <div class="about">
+        <p>{home.aboutText}</p>
+        <a class="btn" href="/history">MORE ABOUT US</a>
       </div>
     </div>
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap prose">
-      <h2>Kappa Alpha Psi Fraternity, Inc.</h2>
-      <blockquote>
-        “The fundamental purpose of Kappa Alpha Psi Fraternity, Inc. is achievement in every field of human endeavor. This fraternity strives to unite college men of culture, patriotism, and honor in a bond of fraternity; to encourage honorable achievement in every field of human endeavor; to promote the spiritual, social, intellectual, and moral welfare of its members; to assist the aims of colleges and universities; and to inspire service in the public interest. Membership is open to all who are interested.”
-      </blockquote>
+    <div class="wrap tiles">
+      {home.tiles.map((t) => (
+        <a class:list={['tile', { contain: t.contain }]} href={t.url} style={`background-image:url(${t.image})`}><span>{t.label}</span></a>
+      ))}
     </div>
   </section>
 
-  {upcoming.length > 0 && (
-    <section style="background:var(--cream)">
-      <div class="wrap">
-        <h2>Upcoming Events</h2>
-        {upcoming.map((e) => (
-          <div class="callout" style="background:#fff">
-            <h3 style="margin-top:0"><a href={`/events/${e.id}`}>{e.data.title}</a></h3>
-            <p class="meta">{[e.data.date, e.data.time, e.data.location].filter(Boolean).join(' · ')}</p>
-            <a class="btn" href={`/events/${e.id}`}>Details</a>
-          </div>
-        ))}
+  <div class="purpose">
+    <div class="text">
+      <h2>{home.purposeHeading}</h2>
+      <p>{home.purposeText}</p>
+    </div>
+  </div>
+
+  {site.popup.enabled && (
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <div class="box">
+        <button class="close" aria-label="Close">×</button>
+        <img src={site.popup.image} alt="Troy Alumni Chapter logo" />
+        <div class="cta">
+          <h2 id="popup-title">{site.popup.title}</h2>
+          <a class="btn green" href={site.scholarshipUrl} target="_blank" rel="noopener">{site.popup.button}</a>
+        </div>
       </div>
-    </section>
+    </div>
   )}
-
-  <section>
-    <div class="wrap">
-      <div class="grid">
-        {[['History', '/history', 'How the Troy Alumni Chapter came to be.'], ['Leadership', '/leadership', 'Our officers and board members.'], ['Programs', '/programs', 'Guide Right and youth mentorship.'], ['Events', '/events', 'Scholarship breakfasts, fish fries and more.']].map(([t, u, d]) => (
-          <a class="card" href={u}><div class="body"><h3>{t}</h3><p class="meta" style="margin:0">{d}</p></div></a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section style="background:var(--crimson);color:#fff;text-align:center">
-    <div class="wrap">
-      <h2 style="color:#fff">Support our community work</h2>
-      <p>Donations go to the Troy Alumni Kommunity Outreach Foundation (TAKO), a 501(c)3 non-profit.</p>
-      <a class="btn" style="background:#fff;color:var(--crimson)" href={site.donateUrl} target="_blank" rel="noopener">Donate</a>
-    </div>
-  </section>
 </Base>
+
+<script>
+  // Slider: fade every 6 seconds; dots switch slides.
+  const slides = [...document.querySelectorAll<HTMLElement>('.slide')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dots button')];
+  let cur = 0;
+  const go = (n: number) => {
+    slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); slides[cur].setAttribute('aria-hidden', 'true');
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add('active'); dots[cur].classList.add('active'); slides[cur].setAttribute('aria-hidden', 'false');
+  };
+  let timer = setInterval(() => go(cur + 1), 6000);
+  dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); go(i); timer = setInterval(() => go(cur + 1), 6000); }));
+
+  // Scholarship pop-up: shown once per visit (like the original), closable.
+  const popup = document.querySelector<HTMLElement>('.popup');
+  if (popup && !sessionStorage.getItem('popupSeen')) {
+    setTimeout(() => popup.classList.add('open'), 800);
+    sessionStorage.setItem('popupSeen', '1');
+  }
+  const closePopup = () => popup?.classList.remove('open');
+  popup?.querySelector('.close')?.addEventListener('click', closePopup);
+  popup?.addEventListener('click', (e) => { if (e.target === popup) closePopup(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopup(); });
+</script>

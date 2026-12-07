@@ -1,13 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Banner from '../components/Banner.astro';
 import site from '../data/site.json';
 ---
 <Base title="Contact Us">
-  <PageHead title="Contact Us" subtitle="Get in touch" />
-  <section><div class="wrap prose">
-    <p>Contact the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc. on social media, or email us at <a href={`mailto:${site.email}?subject=Request%20for%20Information`}>{site.email}</a>.</p>
-    <ul>{site.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
-    <p><a class="btn" href={`mailto:${site.email}?subject=Request%20for%20Information`}>Email Us</a></p>
-  </div></section>
+  <Banner title="Contact Us" />
+  <section>
+    <div class="wrap">
+      <p style="text-align:center;max-width:760px;margin:0 auto 50px">
+        Contact the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc. on
+        {site.socialContact.map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>)},
+        or email us at <a href={`mailto:${site.email}?subject=Request%20for%20Information`}>{site.email}</a>.
+      </p>
+      <div class="contact-grid">
+        <div>
+          <h2 style="text-align:center;font-size:32px;font-weight:600;margin-top:0">Get in Touch</h2>
+          <!-- Messages are delivered to the chapter email by FormSubmit (formsubmit.co); no server needed. -->
+          <form class="contact-form" action={`https://formsubmit.co/${site.email}`} method="POST">
+            <input type="hidden" name="_subject" value="New message from troyalumnikapsi.com" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value={`${Astro.site}thank-you`} />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" />
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">SEND</button>
+          </form>
+        </div>
+        <img src="/images/site/crest.jpg" alt="Kappa Alpha Psi crest" style="border:1px solid #eee" />
+      </div>
+    </div>
+  </section>
 </Base>

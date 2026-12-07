@@ -1,14 +1,11 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-import { publicExists } from '../lib';
 
-interface Props { title?: string; description?: string; }
-const { title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; overlayHeader?: boolean; }
+const { title, description = site.description, overlayHeader = true } = Astro.props;
 const fullTitle = title ? `${title} | ${site.shortName}` : site.name;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const hasLogo = publicExists('/images/site/logo.png');
-const hasFavicon = publicExists('/images/site/favicon.png');
 ---
 <!doctype html>
 <html lang="en">
@@ -20,17 +17,16 @@ const hasFavicon = publicExists('/images/site/favicon.png');
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
-    {hasFavicon && <link rel="icon" href="/images/site/favicon.png" />}
+    <meta property="og:image" content="/images/site/slide-1.jpg" />
+    <link rel="icon" href="/images/site/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">
-          {hasLogo && <img src="/images/site/logo.png" alt="" />}
-          <span>{site.shortName}<br /><small style="font-weight:400;opacity:.85">Kappa Alpha Psi Fraternity, Inc.</small></span>
-        </a>
-        <nav class="site-nav" aria-label="Main">
+    <header class:list={['site-header', { solid: !overlayHeader }]}>
+      <div class="bar">
+        <a class="logo" href="/" aria-label="Troy Alumni Chapter home"><img src="/images/site/logo.png" alt="Troy Alumni Chapter logo" /></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
           {site.nav.map((n) => (
             <a href={n.url} aria-current={path === n.url ? 'page' : undefined}>{n.label}</a>
           ))}
@@ -40,31 +36,36 @@ const hasFavicon = publicExists('/images/site/favicon.png');
               {site.quicklinks.map((q) => <a href={q.url} target="_blank" rel="noopener">{q.label}</a>)}
             </div>
           </details>
-          <a class="donate" href={site.donateUrl} target="_blank" rel="noopener">DONATE</a>
+          <a href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Contact Us</a>
+          <a class="donate" href={site.donateUrl} target="_blank" rel="noopener">Donate</a>
         </nav>
+        <a class="donate" href={site.donateUrl} target="_blank" rel="noopener">Donate</a>
       </div>
     </header>
+
     <main><slot /></main>
+
     <footer class="site-footer">
-      <div class="wrap">
-        <div class="cols">
-          <div>
-            <h4>{site.shortName}</h4>
-            <p>Kappa Alpha Psi Fraternity, Inc.<br />Troy, Alabama</p>
-            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          </div>
-          <div>
-            <h4>Follow us</h4>
-            <ul>{site.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
-          </div>
-          <div>
-            <h4>Scholarship Opportunity</h4>
-            <p>Troy Alumni Chapter of Kappa Alpha Psi Scholarship Opportunity</p>
-            <a class="btn" href={site.scholarshipUrl} target="_blank" rel="noopener">Apply Now</a>
-          </div>
+      <div class="bar">
+        <div>{site.footerCredit}</div>
+        <img class="crest" src="/images/site/coat-of-arms.png" alt="Kappa Alpha Psi coat of arms" />
+        <div class="social">
+          {site.social.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>{s.icon}</a>)}
         </div>
-        <p class="credit">© {new Date().getFullYear()} {site.name}. {site.footerCredit}.</p>
       </div>
     </footer>
+
+    <script>
+      const t = document.querySelector('.menu-toggle');
+      const n = document.getElementById('site-nav');
+      t?.addEventListener('click', () => {
+        const open = n!.classList.toggle('open');
+        t.setAttribute('aria-expanded', String(open));
+      });
+      // close Quicklinks dropdown when clicking elsewhere
+      document.addEventListener('click', (e) => {
+        document.querySelectorAll('.site-nav details[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+      });
+    </script>
   </body>
 </html>
