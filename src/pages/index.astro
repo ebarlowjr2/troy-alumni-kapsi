@@ -4,6 +4,7 @@ import home from '../data/home.json';
 import site from '../data/site.json';
 ---
 <Base>
+  <h1 class="sr-only">Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc.</h1>
   <div class="slider" aria-roledescription="carousel" aria-label="Our purpose">
     {home.slides.map((s, i) => (
       <div class:list={['slide', { active: i === 0 }]} aria-hidden={i === 0 ? 'false' : 'true'}>
@@ -13,6 +14,7 @@ import site from '../data/site.json';
     ))}
     <div class="dots">
       {home.slides.map((_, i) => <button class:list={{ active: i === 0 }} aria-label={`Show slide ${i + 1}`}></button>)}
+      <button class="pause" type="button" aria-label="Pause slideshow">Pause</button>
     </div>
   </div>
 
@@ -58,15 +60,21 @@ import site from '../data/site.json';
 <script>
   // Slider: fade every 6 seconds; dots switch slides.
   const slides = [...document.querySelectorAll<HTMLElement>('.slide')];
-  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dots button')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dots button:not(.pause)')];
+  const pauseBtn = document.querySelector<HTMLButtonElement>('.dots .pause');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0;
   const go = (n: number) => {
     slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); slides[cur].setAttribute('aria-hidden', 'true');
     cur = (n + slides.length) % slides.length;
     slides[cur].classList.add('active'); dots[cur].classList.add('active'); slides[cur].setAttribute('aria-hidden', 'false');
   };
-  let timer = setInterval(() => go(cur + 1), 6000);
-  dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); go(i); timer = setInterval(() => go(cur + 1), 6000); }));
+  const tick = () => { if (!paused) go(cur + 1); };
+  let timer = setInterval(tick, 6000);
+  const setPaused = (p: boolean) => { paused = p; if (pauseBtn) { pauseBtn.textContent = p ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow'); } };
+  setPaused(paused);
+  pauseBtn?.addEventListener('click', () => setPaused(!paused));
+  dots.forEach((d, i) => d.addEventListener('click', () => { clearInterval(timer); go(i); timer = setInterval(tick, 6000); }));
 
   // Scholarship pop-up: shown once per visit (like the original), closable.
   const popup = document.querySelector<HTMLElement>('.popup');

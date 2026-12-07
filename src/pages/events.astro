@@ -16,7 +16,7 @@ const rendered = await Promise.all(upcoming.map(async (e) => ({ e, Content: (awa
 
   {rendered.map(({ e, Content }) => (
     <div class="upcoming">
-      <div class="poster" style={publicExists(e.data.cover) ? `background-image:url(${e.data.cover})` : ''} role="img" aria-label={`${e.data.title} flyer`}></div>
+      <div class="poster">{publicExists(e.data.cover) && <a href={e.data.cover} target="_blank"><img src={e.data.cover} alt={`${e.data.title} flyer`} /></a>}</div>
       <div class="info">
         <p class="kicker">Upcoming Event</p>
         <h2>{e.data.title}</h2>

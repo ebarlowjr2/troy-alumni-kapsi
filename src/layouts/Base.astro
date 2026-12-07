@@ -22,6 +22,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class:list={['site-header', { solid: !overlayHeader }]}>
       <div class="bar">
         <a class="logo" href="/" aria-label="Troy Alumni Chapter home"><img src="/images/site/logo.png" alt="Troy Alumni Chapter logo" /></a>
@@ -43,7 +44,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
     </header>
 
-    <main><slot /></main>
+    <main id="main"><slot /></main>
 
     <footer class="site-footer">
       <div class="bar">

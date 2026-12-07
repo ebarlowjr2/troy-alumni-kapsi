@@ -43,7 +43,7 @@ h1, h2, h3 { color: var(--navy); font-weight: 500; line-height: 1.2; }
 .site-nav .menu a:hover { background: var(--grey); color: var(--red); }
 .donate { background: var(--red); color: #fff !important; border: 2px solid #fff; padding: .55rem 1.2rem; font-size: 18px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .donate:hover { background: var(--red-dark); }
-.menu-toggle { display: none; background: none; border: 2px solid #fff; color: #fff; font: inherit; font-weight: 700; padding: .4rem .8rem; margin-left: auto; }
+.menu-toggle { display: none; background: none; border: 2px solid #fff; color: #fff; font: inherit; font-weight: 700; padding: .45rem .8rem; cursor: pointer; }
 @media (max-width: 1000px) {
   .menu-toggle { display: block; }
   .site-header .bar { flex-wrap: wrap; }
@@ -52,10 +52,18 @@ h1, h2, h3 { color: var(--navy); font-weight: 500; line-height: 1.2; }
   .site-nav a, .site-nav summary { padding: .85rem 1rem; border-top: 1px solid rgba(255,255,255,.15); font-size: 17px; }
   .site-nav .menu { position: static; box-shadow: none; }
   .donate { margin-left: 0; }
-  .site-header .donate { display: none; }
-  .site-nav .donate { display: block; text-align: center; margin: .6rem 0; }
+  .site-header .bar > .donate { order: 2; padding: .45rem .8rem; font-size: 16px; }
+  .menu-toggle { order: 3; margin-left: .5rem; }
+  .site-nav { order: 4; }
+  .site-header .logo { margin-right: auto; }
+  .site-nav .donate { display: none; }
+  .site-header:has(.site-nav.open) { background: #1b1b1b; }
+  .banner { height: 260px; }
+  .banner h1 { padding-top: 60px; }
 }
 @media (min-width: 1001px) { .site-nav .donate { display: none; } }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 200; background: #fff; color: var(--navy); padding: .8rem 1.2rem; font-weight: 700; }
+.skip-link:focus { left: 1rem; top: 1rem; }
 
 /* ---------- page banner (Founders painting with title) ---------- */
 .banner { position: relative; height: 400px; background: #000 url(/images/site/founders.jpg) center/cover no-repeat; display: grid; place-items: center; text-align: center; }
@@ -91,6 +99,8 @@ section.grey { background: var(--grey); }
 .dots { position: absolute; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center; gap: 12px; z-index: 3; }
 .dots button { width: 14px; height: 14px; border-radius: 50%; border: 0; background: rgba(255,255,255,.5); cursor: pointer; padding: 0; }
 .dots button.active { background: #fff; }
+.dots .pause { width: auto; height: 30px; border-radius: 15px; padding: 0 .8rem; background: rgba(0,0,0,.55); color: #fff; font: 600 14px 'Open Sans', sans-serif; margin-left: 10px; }
+.dots { align-items: center; }
 
 /* ---------- home: about + tiles + purpose ---------- */
 .about { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
@@ -103,9 +113,9 @@ section.grey { background: var(--grey); }
 .tile span { position: absolute; left: 0; bottom: 0; background: #fff; color: var(--navy); font-size: 22px; padding: .75rem 1.3rem; border-bottom: 4px solid var(--red); }
 .tile:hover span { background: var(--red); color: #fff; }
 .purpose { min-height: 640px; background: url(/images/site/our-purpose.png) center/cover no-repeat; display: flex; align-items: center; }
-.purpose .text { max-width: 480px; text-align: center; padding: 2rem; margin-left: 5%; background: rgba(255,255,255,.55); }
-.purpose h2 { color: var(--gold); font-size: 50px; font-weight: 600; margin: 0 0 1rem; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
-.purpose p { color: var(--navy); font-size: 20px; margin: 0; }
+.purpose .text { max-width: 480px; text-align: center; padding: 2rem; margin: 2rem 5%; background: rgba(8,24,54,.85); }
+.purpose h2 { color: var(--gold); font-size: clamp(36px, 5vw, 50px); font-weight: 600; margin: 0 0 1rem; }
+.purpose p { color: #fff; font-size: 20px; margin: 0; }
 
 /* ---------- history ---------- */
 .history-text { border-left: 4px solid #ddd; padding: .5rem 0 .5rem 1.5rem; font-style: italic; color: #444; }
@@ -147,7 +157,8 @@ section.grey { background: var(--grey); }
 /* ---------- upcoming event ---------- */
 .upcoming { display: grid; grid-template-columns: 1.3fr 1fr; background: #3d0000; color: #fff; }
 @media (max-width: 800px) { .upcoming { grid-template-columns: 1fr; } }
-.upcoming .poster { background: #3d0000 center/contain no-repeat; min-height: 560px; }
+.upcoming .poster { display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.upcoming .poster img { max-height: 640px; width: auto; }
 .upcoming .info { padding: 2.5rem 2rem; border-left: 1px solid #333; }
 .upcoming .kicker { color: var(--gold); text-transform: uppercase; font-size: 22px; text-align: center; margin: 0; }
 .upcoming h2 { color: #fff; text-transform: uppercase; text-align: center; font-size: 34px; font-weight: 600; margin: .3rem 0 1.5rem; }

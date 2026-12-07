@@ -1,5 +1,11 @@
 # Handoff checklist: moving the site to the chapter's own GitHub and Vercel
 
+> **TODO (parked Dec 7, 2026): GitHub sign-in for the admin editor is not set up yet.**
+> `/admin` loads, but "Sign in with GitHub" returns an error until a GitHub OAuth App exists and
+> `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` are set in Vercel (steps 3 and 4 below).
+> Until then, editors can use "Sign In Using Access Token" with a fine-grained GitHub token
+> (Contents: read and write on this repo).
+
 Nothing in this repo is tied to a personal account. The admin editor finds its repository from Vercel's
 build variables, and all secrets live in Vercel environment variables. Follow these steps in order.
 

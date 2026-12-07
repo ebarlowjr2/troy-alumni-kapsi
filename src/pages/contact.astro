@@ -19,7 +19,7 @@ import site from '../data/site.json';
           <form class="contact-form" action={`https://formsubmit.co/${site.email}`} method="POST">
             <input type="hidden" name="_subject" value="New message from troyalumnikapsi.com" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value={`${Astro.site}thank-you`} />
+            <input type="hidden" name="_next" value="/thank-you" id="form-next" />
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
             <label for="name">Name</label>
             <input id="name" name="name" type="text" required autocomplete="name" />
@@ -37,3 +37,8 @@ import site from '../data/site.json';
     </div>
   </section>
 </Base>
+<script>
+  // Send people back to this site's own thank-you page, whatever address it is served from.
+  const next = document.getElementById('form-next') as HTMLInputElement | null;
+  if (next) next.value = `${window.location.origin}/thank-you`;
+</script>

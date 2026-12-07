@@ -1,5 +1,7 @@
 # troyalumnikapsi.com
 
+> **TODO:** set up the GitHub OAuth App for admin sign-in. See the top of [docs/HANDOFF.md](docs/HANDOFF.md).
+
 Website of the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc. and the Troy Alumni Kommunity Outreach Foundation (TAKO).
 
 Migrated from WordPress to a static [Astro](https://astro.build) site hosted on Vercel. No WordPress, no plugins, no admin login to attack.
