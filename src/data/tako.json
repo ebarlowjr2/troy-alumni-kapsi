@@ -1,0 +1,17 @@
+{
+  "name": "Troy Alumni Kommunity Outreach Foundation (TAKO)",
+  "mission": "Troy Alumni Kommunity Outreach Foundation (TAKO) is a 501(c)3 non-profit charitable organization. We are the community service arm of the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc., serving the greater Troy community through youth mentorship, charitable giving, investing in education and supporting human infrastructure.",
+  "mailingAddress": "PO Box 1247, Troy, Alabama 36081",
+  "email": "Troyalumnikommunityoutreach@gmail.com",
+  "officers": [
+    { "name": "Jerome Solomon", "role": "President", "photo": "/images/people/jerome-solomon.jpg" },
+    { "name": "Terrence Marshall", "role": "Vice President", "photo": "/images/people/terrence-marshall.jpg" },
+    { "name": "Michael Leverett", "role": "Secretary", "photo": "/images/people/michael-leverett.jpg" },
+    { "name": "Ernest Powe", "role": "Treasurer", "photo": "/images/people/ernest-powe-tako.png" }
+  ],
+  "board": [
+    { "name": "Darron Fayson", "role": "Board Member", "photo": "/images/people/daron-fayson-tako.png" },
+    { "name": "Alvin Tucker", "role": "Board Member", "photo": "/images/people/alvin-tucker-tako.png" },
+    { "name": "John Parker", "role": "Board Member", "photo": "/images/people/john-parker.jpg" }
+  ]
+}

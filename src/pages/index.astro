@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+import { publicExists } from '../lib';
+
+const upcoming = (await getCollection('events')).filter((e) => e.data.upcoming);
+const heroBg = publicExists('/images/site/home-1.jpg') ? 'url(/images/site/home-1.jpg)' : 'none';
+---
+<Base>
+  <div class="hero" style={`--hero:${heroBg}`}>
+    <div class="wrap">
+      <h1>Troy Alumni Chapter</h1>
+      <p>Kappa Alpha Psi Fraternity, Inc. Serving Troy and Pike County, Alabama since 2013.</p>
+      <a class="btn" style="background:#fff;color:var(--crimson)" href="/history">More About Us</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="pillars">
+        <div>To encourage honorable achievement in every field of human endeavor</div>
+        <div>To unite college men of culture, patriotism, and honor in a bond of fraternity</div>
+        <div>To promote the spiritual, social, intellectual, and moral welfare of members</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap prose">
+      <h2>Kappa Alpha Psi Fraternity, Inc.</h2>
+      <blockquote>
+        “The fundamental purpose of Kappa Alpha Psi Fraternity, Inc. is achievement in every field of human endeavor. This fraternity strives to unite college men of culture, patriotism, and honor in a bond of fraternity; to encourage honorable achievement in every field of human endeavor; to promote the spiritual, social, intellectual, and moral welfare of its members; to assist the aims of colleges and universities; and to inspire service in the public interest. Membership is open to all who are interested.”
+      </blockquote>
+    </div>
+  </section>
+
+  {upcoming.length > 0 && (
+    <section style="background:var(--cream)">
+      <div class="wrap">
+        <h2>Upcoming Events</h2>
+        {upcoming.map((e) => (
+          <div class="callout" style="background:#fff">
+            <h3 style="margin-top:0"><a href={`/events/${e.id}`}>{e.data.title}</a></h3>
+            <p class="meta">{[e.data.date, e.data.time, e.data.location].filter(Boolean).join(' · ')}</p>
+            <a class="btn" href={`/events/${e.id}`}>Details</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap">
+      <div class="grid">
+        {[['History', '/history', 'How the Troy Alumni Chapter came to be.'], ['Leadership', '/leadership', 'Our officers and board members.'], ['Programs', '/programs', 'Guide Right and youth mentorship.'], ['Events', '/events', 'Scholarship breakfasts, fish fries and more.']].map(([t, u, d]) => (
+          <a class="card" href={u}><div class="body"><h3>{t}</h3><p class="meta" style="margin:0">{d}</p></div></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--crimson);color:#fff;text-align:center">
+    <div class="wrap">
+      <h2 style="color:#fff">Support our community work</h2>
+      <p>Donations go to the Troy Alumni Kommunity Outreach Foundation (TAKO), a 501(c)3 non-profit.</p>
+      <a class="btn" style="background:#fff;color:var(--crimson)" href={site.donateUrl} target="_blank" rel="noopener">Donate</a>
+    </div>
+  </section>
+</Base>

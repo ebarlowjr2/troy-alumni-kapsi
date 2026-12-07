@@ -1,0 +1,28 @@
+{
+  "name": "Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc.",
+  "shortName": "Troy Alumni Chapter",
+  "description": "The Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc., serving Troy and Pike County, Alabama since 2013.",
+  "email": "troyalumnikapsi@gmail.com",
+  "donateUrl": "https://www.paypal.com/paypalme/TAKOF1911?country.x=US&locale.x=en_US",
+  "scholarshipUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfLNT-pKN-TUQEcXxydzEOPNo4-RYbUxyAlVEoXg8ZfLq9Y5w/viewform",
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/troyalumnikapsi1" },
+    { "label": "Instagram", "url": "https://www.instagram.com/troyalumnikapsi/" },
+    { "label": "X / Twitter", "url": "https://twitter.com/troyalumnkapsi" }
+  ],
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "History", "url": "/history" },
+    { "label": "Leadership", "url": "/leadership" },
+    { "label": "Programs", "url": "/programs" },
+    { "label": "Events", "url": "/events" },
+    { "label": "TAKO", "url": "/tako" },
+    { "label": "Contact", "url": "/contact" }
+  ],
+  "quicklinks": [
+    { "label": "IHQ", "url": "https://www.kappaalphapsi1911.com/" },
+    { "label": "Southern Province", "url": "https://southernprovince.org/" },
+    { "label": "KappaOrg.com", "url": "https://kappaorg.com/" }
+  ],
+  "footerCredit": "Designed by One Circle Solutions, LLC and Savant IT Solutions, LLC"
+}

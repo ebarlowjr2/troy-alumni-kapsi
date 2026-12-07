@@ -1,0 +1,10 @@
+---
+import { galleryImages } from '../lib';
+const { folder, alt = 'Event photo' } = Astro.props;
+const imgs = galleryImages(folder);
+---
+{imgs.length > 0 && (
+  <div class="gallery">
+    {imgs.map((src, i) => <a href={src} target="_blank"><img src={src} alt={`${alt} ${i + 1}`} loading="lazy" /></a>)}
+  </div>
+)}

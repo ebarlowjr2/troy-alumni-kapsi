@@ -1,0 +1,20 @@
+{
+  "intro": "Our fraternity runs on the leadership from its members. Our board of directors, committee chairs, and brothers working diligently at the chapter level all over the world give up their time and talent to help the fraternity run.",
+  "officers": [
+    { "name": "Alvin Tucker", "role": "Polemarch", "photo": "/images/people/alvin-tucker.jpg" },
+    { "name": "E. Jeród Powe", "role": "Vice Polemarch", "photo": "/images/people/jerod-powe.jpg" },
+    { "name": "Eric Russell", "role": "Keeper of Records", "photo": "/images/people/eric-russell.jpg" },
+    { "name": "Altwan Lynum", "role": "Assistant Keeper of Records", "photo": "/images/people/altwan-lynum.jpg" },
+    { "name": "Sunni McNabb", "role": "Keeper of Exchequer", "photo": "/images/people/sunni-mcnabb.jpg" },
+    { "name": "Duaune Gray", "role": "Assistant Keeper of Exchequer", "photo": "/images/people/duaune-gray.jpg" },
+    { "name": "James Wright", "role": "Strategus", "photo": "/images/people/james-wright.jpg" },
+    { "name": "Demetric Shipman", "role": "Lieutenant Strategus", "photo": "/images/people/demetric-shipman.jpg" },
+    { "name": "Marquis Webster", "role": "Historian", "photo": "/images/people/marquis-webster.jpg" },
+    { "name": "Dwight Brooks", "role": "MTA Advisor", "photo": "/images/people/dwight-brooks.jpg" }
+  ],
+  "board": [
+    { "name": "Lee Maddox", "role": "Board Member", "photo": "/images/people/lee-maddox.jpg" },
+    { "name": "Daron Fayson", "role": "Board Member", "photo": "/images/people/daron-fayson.jpg" },
+    { "name": "Ernest Powe", "role": "Board Member", "photo": "/images/people/ernest-powe.jpg" }
+  ]
+}

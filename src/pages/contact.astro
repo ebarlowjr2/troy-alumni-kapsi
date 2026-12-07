@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact Us">
+  <PageHead title="Contact Us" subtitle="Get in touch" />
+  <section><div class="wrap prose">
+    <p>Contact the Troy Alumni Chapter of Kappa Alpha Psi Fraternity, Inc. on social media, or email us at <a href={`mailto:${site.email}?subject=Request%20for%20Information`}>{site.email}</a>.</p>
+    <ul>{site.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    <p><a class="btn" href={`mailto:${site.email}?subject=Request%20for%20Information`}>Email Us</a></p>
+  </div></section>
+</Base>

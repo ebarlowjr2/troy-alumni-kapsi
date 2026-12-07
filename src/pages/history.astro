@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('pages', 'history'))!;
+const { Content } = await render(page);
+---
+<Base title={page.data.title}>
+  <PageHead title={page.data.title} subtitle={page.data.subtitle} />
+  <section><div class="wrap prose"><Content /></div></section>
+</Base>

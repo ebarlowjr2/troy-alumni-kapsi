@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import People from '../components/People.astro';
+import data from '../data/tako.json';
+import site from '../data/site.json';
+---
+<Base title="TAKO" description={data.mission}>
+  <PageHead title={data.name} subtitle="TAKO Officers and Board Members" />
+  <section><div class="wrap">
+    <div class="prose">
+      <p>{data.mission}</p>
+      <p>Contact the Troy Alumni Kommunity Outreach Foundation by mail at {data.mailingAddress} or email us at <a href={`mailto:${data.email}`}>{data.email}</a>.</p>
+      <p><a class="btn" href={site.donateUrl} target="_blank" rel="noopener">Donate to TAKO</a></p>
+    </div>
+    <h2>Officers</h2>
+    <People people={data.officers} />
+    <h2 style="margin-top:2.5rem">Board Members</h2>
+    <People people={data.board} />
+  </div></section>
+</Base>

@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { publicExists } from '../lib';
+
+interface Props { title?: string; description?: string; }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.shortName}` : site.name;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const hasLogo = publicExists('/images/site/logo.png');
+const hasFavicon = publicExists('/images/site/favicon.png');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    {hasFavicon && <link rel="icon" href="/images/site/favicon.png" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          {hasLogo && <img src="/images/site/logo.png" alt="" />}
+          <span>{site.shortName}<br /><small style="font-weight:400;opacity:.85">Kappa Alpha Psi Fraternity, Inc.</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          {site.nav.map((n) => (
+            <a href={n.url} aria-current={path === n.url ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <details>
+            <summary>Quicklinks ▾</summary>
+            <div class="menu">
+              {site.quicklinks.map((q) => <a href={q.url} target="_blank" rel="noopener">{q.label}</a>)}
+            </div>
+          </details>
+          <a class="donate" href={site.donateUrl} target="_blank" rel="noopener">DONATE</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h4>{site.shortName}</h4>
+            <p>Kappa Alpha Psi Fraternity, Inc.<br />Troy, Alabama</p>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <div>
+            <h4>Follow us</h4>
+            <ul>{site.social.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+          </div>
+          <div>
+            <h4>Scholarship Opportunity</h4>
+            <p>Troy Alumni Chapter of Kappa Alpha Psi Scholarship Opportunity</p>
+            <a class="btn" href={site.scholarshipUrl} target="_blank" rel="noopener">Apply Now</a>
+          </div>
+        </div>
+        <p class="credit">© {new Date().getFullYear()} {site.name}. {site.footerCredit}.</p>
+      </div>
+    </footer>
+  </body>
+</html>

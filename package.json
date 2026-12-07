@@ -1,0 +1,16 @@
+{
+  "name": "troy-alumni-kapsi",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import-media": "node scripts/import-media.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.7.7"
+  }
+}

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Gallery from '../components/Gallery.astro';
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('pages', 'programs'))!;
+const { Content } = await render(page);
+---
+<Base title={page.data.title}>
+  <PageHead title={page.data.title} subtitle={page.data.subtitle} />
+  <section><div class="wrap prose"><Content /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Gallery folder={page.data.gallery} alt="Guide Right photo" /></div></section>
+</Base>

@@ -1,0 +1,67 @@
+:root {
+  --crimson: #8b0a1a;
+  --crimson-dark: #5e0612;
+  --cream: #f7f1e6;
+  --ink: #1d1d1f;
+  --muted: #5b5b60;
+  --line: #e4dccd;
+  --max: 1120px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: var(--crimson); }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; color: var(--crimson-dark); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.btn { display: inline-block; background: var(--crimson); color: #fff; padding: .7rem 1.3rem; border-radius: 4px; text-decoration: none; font-weight: 600; letter-spacing: .03em; }
+.btn:hover { background: var(--crimson-dark); }
+.btn.ghost { background: transparent; color: var(--crimson); border: 2px solid var(--crimson); }
+
+/* header */
+.site-header { background: var(--crimson); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .6rem; padding-bottom: .6rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; font-weight: 700; }
+.brand img { height: 52px; width: auto; }
+.site-nav { display: flex; gap: .2rem; flex-wrap: wrap; align-items: center; }
+.site-nav a { color: #fff; text-decoration: none; padding: .45rem .7rem; border-radius: 4px; font-size: .95rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { background: rgba(255,255,255,.15); }
+.site-nav details { position: relative; }
+.site-nav summary { cursor: pointer; padding: .45rem .7rem; list-style: none; font-size: .95rem; }
+.site-nav details[open] .menu { display: flex; }
+.site-nav .menu { display: none; position: absolute; top: 100%; left: 0; background: var(--crimson-dark); flex-direction: column; min-width: 190px; z-index: 10; border-radius: 4px; }
+.site-nav .donate { background: #fff; color: var(--crimson); font-weight: 700; margin-left: .4rem; }
+
+/* hero + sections */
+.hero { background: linear-gradient(rgba(94,6,18,.82), rgba(94,6,18,.82)), var(--hero, none) center/cover; color: #fff; padding: 4.5rem 0; text-align: center; }
+.hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 .5rem; }
+.hero p { max-width: 720px; margin: 0 auto 1.5rem; font-size: 1.1rem; opacity: .95; }
+.page-head { background: var(--cream); border-bottom: 1px solid var(--line); padding: 2.5rem 0 1.5rem; }
+.page-head h1 { margin: 0; }
+.page-head p { margin: .3rem 0 0; color: var(--muted); font-size: 1.1rem; }
+section { padding: 3rem 0; }
+.prose { max-width: 780px; }
+.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; text-decoration: none; color: inherit; }
+.card .body { padding: 1rem; }
+.card h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.person img, .person .ph { aspect-ratio: 4/5; object-fit: cover; width: 100%; background: var(--cream); }
+.person .ph { display: grid; place-items: center; font-size: 2.5rem; color: var(--crimson); font-family: Georgia, serif; }
+.person .role { color: var(--muted); font-size: .95rem; }
+.pillars { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pillars div { background: var(--cream); border-left: 4px solid var(--crimson); padding: 1rem 1.2rem; }
+.gallery { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.gallery a img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: 4px; }
+.callout { background: var(--cream); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+.meta { color: var(--muted); }
+
+/* footer */
+.site-footer { background: #1a1a1a; color: #ddd; padding: 2.5rem 0; font-size: .95rem; }
+.site-footer a { color: #fff; }
+.site-footer .cols { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.site-footer h4 { margin: 0 0 .5rem; color: #fff; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.credit { margin-top: 2rem; color: #999; font-size: .85rem; }
