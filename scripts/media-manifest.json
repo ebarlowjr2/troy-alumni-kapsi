@@ -2366,5 +2366,37 @@
  {
   "src": "https://troyalumnikapsi.com/wp-content/uploads/2025/11/John-Parker-2017--819x1024.jpg",
   "dest": "public/images/people/john-parker.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2025/02/KAPPA-CREW-FINAL-1-scaled.jpg",
+  "dest": "public/images/site/slide-1.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2023/02/278865774_3129160567353318_6887847513483353887_n.jpg",
+  "dest": "public/images/site/slide-2.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2023/01/Founders.jpg",
+  "dest": "public/images/site/founders.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2022/12/cytonn-photography-l3MMvRYdPhc-unsplash-1-scaled.jpg",
+  "dest": "public/images/site/tile-history.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2022/12/raul-de-los-santos-mPl2RgnIzkU-unsplash.jpg",
+  "dest": "public/images/site/tile-leadership.jpg"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2023/01/father-and-son-1.png",
+  "dest": "public/images/site/tile-programs.png"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2023/01/blackbusinessman.png",
+  "dest": "public/images/site/our-purpose.png"
+ },
+ {
+  "src": "https://troyalumnikapsi.com/wp-content/uploads/2022/12/mt-1594-content-bg04.jpg",
+  "dest": "public/images/site/timeline-bg.jpg"
  }
 ]
